@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo de card para Anki - @studies_lala</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(to bottom, #FFECF1, #F8BBD0);
+            color: #880E4F;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(136, 14, 79, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #EC407A, #D81B60);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            opacity: 0.2;
+            fill: white;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #D81B60;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 svg {
+            margin-right: 10px;
+            width: 24px;
+            height: 24px;
+            fill: #D81B60;
+        }
+        
+        .code-container {
+            background-color: #FCE4EC;
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        pre {
+            background-color: #F8BBD0;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #880E4F;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(to right, #EC407A, #D81B60);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+        
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.4);
+        }
+        
+        .copy-btn svg {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+            fill: white;
+        }
+        
+        .instructions {
+            background-color: #FCE4EC;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .instructions h3 {
+            margin-bottom: 15px;
+            color: #D81B60;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+            line-height: 1.6;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #EC407A;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .footer-heart {
+            width: 16px;
+            height: 16px;
+            fill: white;
+            margin: 0 5px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 24px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            pre {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Modelo de card para Anki</h1>
+            <div class="header-subtitle">@studies_lala</div>
+            
+            <div class="hearts">
+                <svg class="heart" style="top: 20%; left: 10%; width: 40px; height: 40px;" viewBox="0 0 24 24">
+                    <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.28 2,8.5C2,5.42 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.09C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.42 22,8.5C22,12.28 18.6,15.36 13.45,20.03L12,21.35Z"/>
+                </svg>
+                <svg class="heart" style="top: 60%; left: 85%; width: 30px; height: 30px;" viewBox="0 0 24 24">
+                    <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.28 2,8.5C2,5.42 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.09C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.42 22,8.5C22,12.28 18.6,15.36 13.45,20.03L12,21.35Z"/>
+                </svg>
+                <svg class="heart" style="top: 30%; left: 80%; width: 25px; height: 25px;" viewBox="0 0 24 24">
+                    <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.28 2,8.5C2,5.42 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.09C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.42 22,8.5C22,12.28 18.6,15.36 13.45,20.03L12,21.35Z"/>
+                </svg>
+            </div>
+        </header>
+        
+        <div class="content">
+            <div class="section">
+                <h2>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2,3H22A1,1 0 0,1 23,4V16A1,1 0 0,1 22,17H18L14,21L10,17H2A1,1 0 0,1 1,16V4A1,1 0 0,1 2,3M14,6V15L17,12H21V6H14M3,5V15H9L12,18V15H19V5H3Z"/>
+                    </svg>
+                    Código para a Frente do Cartão
+                </h2>
+                <div class="code-container">
+                    <pre id="frontCode"><code>&lt;div class="card"&gt;
+    &lt;div class="card-header"&gt;
+        &lt;div class="card-title"&gt;{{Materia}} - {{Prova}} - {{Assunto}}&lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="card-body"&gt;
+        &lt;div class="content-block"&gt;
+            &lt;div class="questao"&gt;{{Questão}}&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="card-footer"&gt;
+        &lt;div class="assinatura"&gt;
+            &lt;span class="assinatura-text"&gt;Me siga no X: @studies_lala&lt;/span&gt;
+            &lt;svg class="heart-icon" viewBox="0 0 24 24"&gt;
+                &lt;path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.28 2,8.5C2,5.42 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.09C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.42 22,8.5C22,12.28 18.6,15.36 13.45,20.03L12,21.35Z"/&gt;
+            &lt;/svg&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+                <button class="copy-btn" onclick="copyCode('frontCode')">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/>
+                    </svg>
+                    Copiar código da Frente
+                </button>
+            </div>
+            
+            <div class="section">
+                <h2>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2,3H22A1,1 0 0,1 23,4V16A1,1 0 0,1 22,17H18L14,21L10,17H2A1,1 0 0,1 1,16V4A1,1 0 0,1 2,3M3,5V15H9V11H15V15H21V5H3Z"/>
+                    </svg>
+                    Código para o Verso do Cartão
+                </h2>
+                <div class="code-container">
+                    <pre id="backCode"><code>&lt;div class="card"&gt;
+    &lt;div class="card-header"&gt;
+        &lt;div class="card-title"&gt;{{Materia}} - {{Prova}} - {{Assunto}}&lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="card-body"&gt;
+        &lt;div class="content-block"&gt;
+            &lt;div class="questao"&gt;{{Questão}}&lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="content-block"&gt;
+            &lt;div class="resposta-title"&gt;Resposta:&lt;/div&gt;
+            &lt;div class="resposta"&gt;{{Resposta}}&lt;/div&gt;
+        &lt;/div&gt;
+        
+        {{#Vídeo}}
+        &lt;div class="content-block"&gt;
+            &lt;div class="video-title"&gt;Vídeo Explicativo:&lt;/div&gt;
+            &lt;div class="video-container"&gt;
+                &lt;iframe src="https://www.youtube.com/embed/{{Vídeo}}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen&gt;&lt;/iframe&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        {{/Vídeo}}
+        
+        {{#Links}}
+        &lt;div class="content-block"&gt;
+            &lt;div class="links-title"&gt;Links Relacionados:&lt;/div&gt;
+            &lt;div class="links-list"&gt;{{Links}}&lt;/div&gt;
+        &lt;/div&gt;
+        {{/Links}}
+    &lt;/div&gt;
+    
+    &lt;div class="card-footer"&gt;
+        &lt;div class="assinatura"&gt;
+            &lt;span class="assinatura-text"&gt;Me siga no X: @studies_lala&lt;/span&gt;
+            &lt;svg class="heart-icon" viewBox="0 0 24 24"&gt;
+                &lt;path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.28 2,8.5C2,5.42 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.09C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.42 22,8.5C22,12.28 18.6,15.36 13.45,20.03L12,21.35Z"/&gt;
+            &lt;/svg&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+                <button class="copy-btn" onclick="copyCode('backCode')">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/>
+                    </svg>
+                    Copiar código do Verso
+                </button>
+            </div>
+            
+            <div class="section">
+                <h2>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2C17.5,2 22,6 22,11A10,10 0 0,1 12,22M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12.5,7H15.5L10.5,16H7.5L12.5,7Z"/>
+                    </svg>
+                    Código para o Estilo (CSS)
+                </h2>
+                <div class="code-container">
+                    <pre id="styleCode"><code>.card {
+    width: 100%;
+    max-height: 90vh;
+    background: linear-gradient(145deg, #EC407A, #D81B60);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(136, 14, 59, 0.4);
+    overflow: hidden;
+    color: #333;
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    background-color: rgba(0, 0, 0, 0.15);
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 18px;
+    text-align: center;
+    margin: 0;
+}
+
+.card-body {
+    padding: 25px;
+    overflow-y: auto;
+    flex-grow: 1;
+    background-color: #FFECF1;
+}
+
+.content-block {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.questao {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.resposta-title {
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #D81B60;
+}
+
+.resposta {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-title {
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #D81B60;
+}
+
+.links-title {
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #D81B60;
+}
+
+.links-list {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.links-list a {
+    color: #1E88E5;
+    text-decoration: none;
+    transition: color 0.2s;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.links-list a:hover {
+    color: #0D47A1;
+    text-decoration: underline;
+}
+
+.card-footer {
+    background-color: rgba(0, 0, 0, 0.15);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.assinatura {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+}
+
+.assinatura-text {
+    margin-right: 5px;
+}
+
+.heart-icon {
+    width: 16px;
+    height: 16px;
+    fill: white;
+    margin-left: 3px;
+}</code></pre>
+                </div>
+                <button class="copy-btn" onclick="copyCode('styleCode')">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/>
+                    </svg>
+                    Copiar código de Estilo
+                </button>
+            </div>
+            
+            <div class="instructions">
+                <h3>Como usar no Anki:</h3>
+                <ol>
+                    <li>Abra o Anki e vá em "Ferramentas" > "Gerenciar tipos de nota"</li>
+                    <li>Selecione o tipo de nota que deseja modificar ou crie um novo</li>
+                    <li>Clique em "Campos" e adicione os campos: Materia, Prova, Assunto, Questão, Resposta, Vídeo, Links</li>
+                    <li>Clique em "Cartões" e cole o código da Frente no "Front Template"</li>
+                    <li>Cole o código do Verso no "Back Template"</li>
+                    <li>Cole o código de Estilo na seção "Styling"</li>
+                </ol>
+            </div>
+        </div>
+        
+        <footer>
+            Feito com 
+            <svg class="footer-heart" viewBox="0 0 24 24">
+                <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.28 2,8.5C2,5.42 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.09C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.42 22,8.5C22,12.28 18.6,15.36 13.45,20.03L12,21.35Z"/>
+            </svg> 
+            por @studies_lala
+        </footer>
+    </div>
+
+    <script>
+        function copyCode(elementId) {
+            const codeElement = document.getElementById(elementId);
+            const textArea = document.createElement('textarea');
+            textArea.value = codeElement.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            // Feedback visual
+            const button = event.currentTarget;
+            const originalText = button.textContent;
+            button.textContent = 'Copiado!';
+            button.style.background = 'linear-gradient(to right, #4CAF50, #2E7D32)';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = 'linear-gradient(to right, #EC407A, #D81B60)';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
